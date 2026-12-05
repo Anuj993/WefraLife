@@ -1,9 +1,10 @@
 from sqlalchemy import create_engine, Column, String, Integer, ForeignKey, Date, Numeric, DateTime
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker, relationship
+from sqlalchemy.orm import sessionmaker, relationship, declarative_base
+from pathlib import Path
 
 
-engine = create_engine("sqlite:///Halvoria_Pharma_Campaign.db", echo=False)
+DB_PATH = Path(__file__).resolve().parent.parent / "Halvoria_Pharma_Campaign.db"
+engine = create_engine(f"sqlite:///{DB_PATH.as_posix()}", echo=False)
 Base = declarative_base()
 Session = sessionmaker(bind=engine)
 session = Session()
